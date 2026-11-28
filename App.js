@@ -1,20 +1,40 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { SafeAreaView, StatusBar, StyleSheet } from 'react-native';
+import SignUpScreen from './screens/SignUpScreen';
+import LoginScreen from './screens/LoginScreen';
 
 export default function App() {
+  // Initial screen must be SignUp
+  const [currentScreen, setCurrentScreen] = useState('SignUp');
+  // Array of user objects
+  const [users, setUsers] = useState([]);
+
+  const handleRegisterSuccess = (newUser) => {
+    setUsers((prevUsers) => [...prevUsers, newUser]);
+    setCurrentScreen('Login');
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+      {currentScreen === 'SignUp' ? (
+        <SignUpScreen
+          onRegisterSuccess={handleRegisterSuccess}
+          onSwitchToLogin={() => setCurrentScreen('Login')}
+        />
+      ) : (
+        <LoginScreen
+          users={users}
+          onSwitchToSignUp={() => setCurrentScreen('SignUp')}
+        />
+      )}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
   },
 });
